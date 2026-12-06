@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiyaRang – Tihar Rangoli Designer and Diyo Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>DiyaRang</h1>
+  <p>Design your Tihar rangoli, then plan the diyos to light it.</p>
+</header>
+
+<main class="layout">
+  <section class="stage" aria-label="Rangoli canvas">
+    <div class="board-wrap">
+      <canvas id="board" width="840" height="840" aria-label="Rangoli grid. Click or drag to paint."></canvas>
+    </div>
+    <div class="actions">
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="download" type="button" class="primary">Download image</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <fieldset>
+      <legend>Tool</legend>
+      <div class="seg" id="tool">
+        <button type="button" data-v="paint" class="on">Paint color</button>
+        <button type="button" data-v="diyo">Place diyo</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Colors</legend>
+      <div id="palette" class="palette"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Symmetry</legend>
+      <div class="seg" id="sym">
+        <button type="button" data-v="0">Off</button>
+        <button type="button" data-v="4" class="on">4-way</button>
+        <button type="button" data-v="8">8-way</button>
+      </div>
+      <label class="row">Grid size
+        <select id="size">
+          <option value="9">9 × 9</option>
+          <option value="13">13 × 13</option>
+          <option value="17" selected>17 × 17</option>
+          <option value="21">21 × 21</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Diyo plan</legend>
+      <dl class="stats">
+        <div><dt>Diyos placed</dt><dd id="sDiyos">0</dd></div>
+        <div><dt>Oil needed</dt><dd id="sOil">0 ml</dd></div>
+        <div><dt>Wicks needed</dt><dd id="sWicks">0</dd></div>
+        <div class="total"><dt>Estimated cost</dt><dd id="sCost">Rs 0</dd></div>
+      </dl>
+      <div class="inputs">
+        <label>Oil per diyo (ml)<input type="number" id="oilPer" value="10" min="1" step="1"></label>
+        <label>Wicks per diyo<input type="number" id="wickPer" value="1" min="1" step="1"></label>
+        <label>Oil price per litre (Rs)<input type="number" id="oilPrice" value="280" min="0" step="10"></label>
+        <label>Wick price (Rs each)<input type="number" id="wickPrice" value="0.5" min="0" step="0.1"></label>
+        <label>Diyo price (Rs each)<input type="number" id="diyoPrice" value="10" min="0" step="1"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Saved designs</legend>
+      <div class="save">
+        <input type="text" id="name" placeholder="Design name" maxlength="40" aria-label="Design name">
+        <button id="save" type="button" class="primary">Save</button>
+      </div>
+      <ul id="saved" class="saved"></ul>
+    </fieldset>
+  </aside>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
